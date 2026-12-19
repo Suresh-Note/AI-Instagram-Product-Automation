@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>$product | AquaCart preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef4f1;color:#103532;font:16px/1.6 "Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:clamp(18px,5vw,70px) 24px}
+header,footer,.actions,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{margin-bottom:26px}strong{font-size:24px;letter-spacing:-1px}
+strong:before{content:"";display:inline-block;background:#038574;width:19px;height:19px;border-radius:60% 0 60% 60%;transform:rotate(-45deg);margin-right:11px}
+article{display:grid;grid-template-columns:1.04fr 1fr;background:white;border-radius:24px;overflow:hidden;box-shadow:0 12px 40px #0c443c0e}
+figure{margin:0;display:grid;align-items:center;background:#e4ece8}
+img{width:100%;height:auto;display:block}
+section{padding:clamp(24px,4vw,52px);align-self:center;min-width:0}
+h1{letter-spacing:-.045em;font-size:clamp(28px,3.4vw,44px);line-height:1.1;margin:14px 0 25px}
+.label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#087567}
+.badge{border-radius:22px;padding:6px 14px;background:#d9ebe5;color:#075b50;font-size:14px;font-weight:600}
+.row{border-top:1px solid #deebe8;padding-top:20px}
+p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.65;margin:12px 0 26px}
+a,button{font:inherit;font-weight:600;color:#056858;text-underline-offset:4px}
+button{cursor:pointer;border:0;padding:4px;background:transparent;font-size:14px}
+.download{padding:11px 19px;background:#00685b;color:white;text-decoration:none;border-radius:10px}
+.actions{justify-content:flex-start;gap:22px;font-size:15px}
+footer{font-size:14px;color:#466762;margin-top:22px}
+@media(max-width:740px){article{grid-template-columns:1fr}main{max-width:560px;padding:18px 14px}}
+</style>
+<main>
+<header><strong>AquaCart</strong><span class="badge">Instagram preview · Not posted</span></header>
+<article>
+<figure><img id="image" src="data:image/jpeg;base64,$photo" alt="$product"></figure>
+<section>
+<div class="label">Product $code</div>
+<h1>$product</h1>
+<div class="row"><span class="label">Caption &amp; hashtags</span><button id="copy">Copy caption</button></div>
+<p id="caption">$caption</p>
+<div class="actions"><a class="download" id="download" download="Instagram-preview.jpg" href="Instagram-preview.jpg">Save image</a>
+<a target="_blank" rel="noopener noreferrer" href="$url">Open hosted image ↗</a></div>
+</section></article>
+<footer><span>Generated $timestamp</span><a href="http://localhost:5678/workflow/$workflow">Open n8n workflow ↗</a></footer>
+</main>
+<script>
+document.getElementById('download').href = document.getElementById('image').src;
+const button = document.getElementById('copy');
+button.onclick = async () => {
+  const caption = document.getElementById('caption');
+  try {
+    await navigator.clipboard.writeText(caption.textContent);
+    button.textContent = 'Copied!';
+  } catch {
+    window.getSelection().selectAllChildren(caption);
+    button.textContent = 'Selected · press Ctrl+C';
+  }
+  setTimeout(() => button.textContent = 'Copy caption', 3200);
+};
+</script>
+</html>

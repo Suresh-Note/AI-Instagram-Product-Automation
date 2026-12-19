@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+client_secret*.json
+Instagram-result.html
+Instagram-caption.txt
+.instagram-preview.lock
+.instagram-last-post.json
+
+*.log
+*.zip
+*.sqlite*
+.n8n/
+credentials*.json
+*.private.json
